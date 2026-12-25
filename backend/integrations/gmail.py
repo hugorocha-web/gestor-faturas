@@ -38,17 +38,15 @@ def listar_emails(service):
         print(f"An error occurred: {error}")
    
 
-def pegarfaturas(service, ids):
+def pegarfatura(service, id):
   
-
-    for message_id in ids:
-        results = service.users().messages().get(userId = 'me', id=message_id).execute()
-        parts = results["payload"]["parts"]
-        for parte in parts:
-          if parte["mimeType"] == 'application/pdf':
-            
-            id = parte["body"]["attachmentId"]
-            dados_base64 = service.users().messages().attachments().get(userId = 'me', messageId=message_id, id=id).execute()
+    results = service.users().messages().get(userId = 'me', id=id).execute()
+    parts = results["payload"]["parts"]
+    for parte in parts:
+        if parte["mimeType"] == 'application/pdf':
+        
+            ids = parte["body"]["attachmentId"]
+            dados_base64 = service.users().messages().attachments().get(userId = 'me', messageId=id, id=ids).execute()
             
             bytes_arquivo = base64.urlsafe_b64decode(dados_base64["data"])
             with open("fatura.pdf", "wb") as arquivo:

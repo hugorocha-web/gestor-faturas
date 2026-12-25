@@ -153,6 +153,7 @@ def extrair_dados_fatura_aguasdopiaui():
 
     
     dados = {
+        "nome_da_empresa":"aguas do piaui",
         "matricula":extrair_matricula(words),
         "n_fatura":extrair_numero_fatura(words),
         "referencia":extrair_referencia(words),
@@ -161,4 +162,6 @@ def extrair_dados_fatura_aguasdopiaui():
         "valor_total":extrair_valortotal(words),
         "linha_pagamento":extrair_boleto(texto_completo)
     }
-    print(dados)
+    return dados
+
+extrair_dados_fatura_aguasdopiaui()
