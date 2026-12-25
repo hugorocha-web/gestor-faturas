@@ -1,6 +1,7 @@
 import pymupdf
 import re
 from datetime import datetime
+from decimal import Decimal
 
 
 def localizar_campo(todas_palavras, palavra_procurada, padrao, tolerancia_x, tolerancia_y):
@@ -108,13 +109,46 @@ def extrair_numero_fatura(words):
     
     return n_fatura
 
+def extrair_boleto(texto):
+    boleto = re.search(r"8\d{10}\s+\d(\s+\d{11}\s+\d){3}", texto).group()
+
+    boleto = re.sub(r"\s+", "", boleto)
+    
+    print(boleto)
+
+
+def extrair_valortotal(words):
+    valortotal = localizar_campo(words, "TOTAL", r"\d+,\d{2}", 20, 20)
+        
+        
+    if len(valortotal) == 0:
+        print('erro, não encontrei o valor total!')
+        return None
+    elif len(valortotal)==1:
+        print('valor total encontrado!')
+        valortotal = str(next(iter(valortotal)))
+    else:
+        print('mais de um valortotal encontrado!')
+        return None
+    valor_str = valortotal
+    valor_limpo = valor_str.replace(".", "").replace(",", ".")
+    valor_exato = Decimal(valor_limpo)
+    return valor_exato
+
 def extrair_dados_fatura_aguasdopiaui():
     doc = pymupdf.open("fatura.pdf")
 
     page = doc[0]
     words = page.get_text("words")
+    
+
+    texto_completo = ""
+    for pagina in doc:
+        texto_completo += pagina.get_text()
+    extrair_boleto(texto_completo)
+
     print(extrair_matricula(words))
-    print(extrair_numero_fatura(words))
+    print(extrair_valortotal(words))
 
 
 extrair_dados_fatura_aguasdopiaui()
