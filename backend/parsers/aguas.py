@@ -78,6 +78,7 @@ def extrair_emissao(words):
 
     return emissao
 
+
 def extrair_matricula(words):
     matricula = localizar_campo(words, "MATRÍCULA", r"\d{9}-\d", 5, 20)
 
@@ -92,6 +93,7 @@ def extrair_matricula(words):
         return None
     
     return matricula
+
 
 def extrair_numero_fatura(words):
     n_fatura = localizar_campo(words, "Nº", r"\d{7}", 5, 20)
@@ -109,12 +111,13 @@ def extrair_numero_fatura(words):
     
     return n_fatura
 
+
 def extrair_boleto(texto):
     boleto = re.search(r"8\d{10}\s+\d(\s+\d{11}\s+\d){3}", texto).group()
 
     boleto = re.sub(r"\s+", "", boleto)
     
-    print(boleto)
+    return boleto
 
 
 def extrair_valortotal(words):
@@ -135,6 +138,7 @@ def extrair_valortotal(words):
     valor_exato = Decimal(valor_limpo)
     return valor_exato
 
+
 def extrair_dados_fatura_aguasdopiaui():
     doc = pymupdf.open("fatura.pdf")
 
@@ -147,8 +151,14 @@ def extrair_dados_fatura_aguasdopiaui():
         texto_completo += pagina.get_text()
     extrair_boleto(texto_completo)
 
-    print(extrair_matricula(words))
-    print(extrair_valortotal(words))
-
-
-extrair_dados_fatura_aguasdopiaui()
+    
+    dados = {
+        "matricula":extrair_matricula(words),
+        "n_fatura":extrair_numero_fatura(words),
+        "referencia":extrair_referencia(words),
+        "emissao":extrair_emissao(words),
+        "vencimento":extrair_vencimento(words),
+        "valor_total":extrair_valortotal(words),
+        "linha_pagamento":extrair_boleto(texto_completo)
+    }
+    print(dados)
