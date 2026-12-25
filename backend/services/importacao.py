@@ -1,6 +1,7 @@
 from backend.integrations.gmail import autenticar, listar_emails, pegarfatura
 from backend.parsers.aguas import extrair_dados_fatura_aguasdopiaui
 from backend.models.fatura import Fatura
+from backend.services.faturas import cadastrar_fatura
 
 
 service = autenticar()
@@ -12,4 +13,5 @@ for id in ids:
     print(dados)
 
     fatura = Fatura.model_validate(dados)
+    cadastrar_fatura(fatura)
     print(fatura)

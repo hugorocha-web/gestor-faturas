@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from datetime import datetime
+from datetime import date
 from decimal import Decimal
 
 class Fatura(BaseModel):
@@ -7,7 +7,8 @@ class Fatura(BaseModel):
     matricula: str
     n_fatura:str
     referencia:str
-    emissao: datetime
-    vencimento: datetime
+    emissao: date
+    vencimento: date
     valor_total: Decimal
     linha_pagamento: str = Field(min_length=47, max_length=48)
+    paga: bool = False
