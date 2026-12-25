@@ -3,7 +3,6 @@ import re
 from datetime import datetime
 
 
-
 def localizar_campo(todas_palavras, palavra_procurada, padrao, tolerancia_x, tolerancia_y):
 
     words = todas_palavras
@@ -44,58 +43,78 @@ def extrair_vencimento(words):
 
     return objeto_data
 
+
 def extrair_referencia(words):
 
     referencia = localizar_campo(words, "REFERÊNCIA", r"\d{2}/\d{4}", 6, 20)
 
     if len(referencia) == 0:
-        print('erro, não encontrei datas de vencimento!')
+        print('erro, não encontrei datas de referencia!')
         return None
     elif len(referencia)==1:
-        print('vencimento encontrado!')
+        print('referencia encontrada!')
         referencia = str(next(iter(referencia)))
     else:
-        print('mais de um vencimento encontrado!')
+        print('mais de uma referencia encontrado!')
         return None
     
     return referencia
 
     
 def extrair_emissao(words):
-    vencimento_unico = localizar_campo(words, "VENCIMENTO", r"\d{2}/\d{2}/\d{4}", 5, 20)
+    emissao = localizar_campo(words, "EMISSÃO", r"\d{2}/\d{2}/\d{4}", 5, 20)
     
-    if len(vencimento_unico) == 0:
-        print('erro, não encontrei datas de vencimento!')
+    if len(emissao) == 0:
+        print('erro, não encontrei datas de emissao!')
         return None
-    elif len(vencimento_unico)==1:
-        print('vencimento encontrado!')
-        dataVencimento = str(next(iter(vencimento_unico)))
-        objeto_data = datetime.strptime(dataVencimento, "%d/%m/%Y").date()
+    elif len(emissao)==1:
+        print('emissao encontrada!')
+        emissao = str(next(iter(emissao)))
+        emissao = datetime.strptime(emissao, "%d/%m/%Y").date()
     else:
-        print('mais de um vencimento encontrado!')
+        print('mais de uma emissao encontrada!')
         return None
 
-    return objeto_data
+    return emissao
 
+def extrair_matricula(words):
+    matricula = localizar_campo(words, "MATRÍCULA", r"\d{9}-\d", 5, 20)
+
+    if len(matricula) == 0:
+        print('erro, não encontrei a matricula!')
+        return None
+    elif len(matricula)==1:
+        print('matricula encontrada!')
+        matricula = str(next(iter(matricula)))
+    else:
+        print('mais de uma referencia encontrado!')
+        return None
+    
+    return matricula
+
+def extrair_numero_fatura(words):
+    n_fatura = localizar_campo(words, "Nº", r"\d{7}", 5, 20)
+    
+    
+    if len(n_fatura) == 0:
+        print('erro, não encontrei a matricula!')
+        return None
+    elif len(n_fatura)==1:
+        print('n_fatura encontrada!')
+        n_fatura = str(next(iter(n_fatura)))
+    else:
+        print('mais de uma referencia encontrado!')
+        return None
+    
+    return n_fatura
 
 def extrair_dados_fatura_aguasdopiaui():
     doc = pymupdf.open("fatura.pdf")
 
     page = doc[0]
     words = page.get_text("words")
-    
-    extrair_referencia(words)
+    print(extrair_matricula(words))
+    print(extrair_numero_fatura(words))
 
-    
-    
-
-
-
-
-    #valor = re.search(r"R\$\s\d+,\d{2}", texto_completo)
-    #print(valor.group())
-    #datas = re.findall(r"\d{2}/\d{2}/\d{4}", texto_completo)
-    #print(datas)
-    #doc.close()
 
 extrair_dados_fatura_aguasdopiaui()
