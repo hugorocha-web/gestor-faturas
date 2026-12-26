@@ -1,17 +1,22 @@
 from pymongo import MongoClient
 import os
 from dotenv import load_dotenv
+
 load_dotenv()
+
+uri = os.getenv("MONGODB_URI")
+
+if not uri:
+    raise RuntimeError("MONGODB_URI não configurada")
+
+client = MongoClient(uri, serverSelectionTimeoutMS=10000)
+
+db = client["gestor_faturas"]
+
 try:
-    uri = os.getenv("MONGODB_URI")
-
-
-    client = MongoClient(uri)
-
-
-    client.admin.command('ping')
-    print("Pinged your deployment. You successfully connected to MongoDB!")
-    db = client["gestor_faturas"]
+    client.admin.command("ping")
+    print("MongoDB conectado com sucesso!")
 
 except Exception as e:
-    print(e)
+    print("Erro ao conectar ao MongoDB:", e)
+    raise
