@@ -1,13 +1,16 @@
 self.addEventListener("install", () => {
-    console.log("Service Worker instalado!");
+    self.skipWaiting();
 });
 
 self.addEventListener("activate", () => {
-    console.log("Service Worker ativado!");
+    console.log("Nova versão do Service Worker ativada!");
 });
+
 self.addEventListener("push", (event) => {
 
     const dados = event.data.json();
+
+    console.log("Dados recebidos:", dados);
 
     event.waitUntil(
         self.registration.showNotification(dados.titulo, {
