@@ -21,8 +21,24 @@ def inserir_fatura(fatura):
 def remover_fatura(id):
     result = colecao.delete_one({"_id": ObjectId(id)})
     if result.deleted_count == 1:
-        print("Documento excluído com sucesso!")
+        return 200
     else:
-        print("Nenhum documento encontrado com esse filtro.")
+        return 404
 
 
+def listar_fatura():
+    faturas = list(colecao.find())
+
+    for fatura in faturas:
+        fatura["_id"]=str(fatura["_id"])
+    return faturas
+
+def atualizar_pagamento(id, valor):
+    resultado = colecao.update_one(
+        {"_id": ObjectId(id)},  # Filtro pelo ID convertido
+        {"$set": {"paga": valor}}     # Atualiza APENAS o campo 'bio'
+    )
+    if resultado.modified_count > 0:
+        return 200
+    else:
+        return 404
