@@ -149,6 +149,7 @@ def extrair_dados_fatura_aguasdopiaui():
     texto_completo = ""
     for pagina in doc:
         texto_completo += pagina.get_text()
+    print(texto_completo)
     extrair_boleto(texto_completo)
 
     
