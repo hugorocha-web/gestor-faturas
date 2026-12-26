@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
-  <title>Gestor de Faturas</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <title>Gestor de Faturas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#10131b">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
 <body>
   <aside class="sidebar">
@@ -26,6 +29,9 @@
       <span class="mobile-brand">Gestor<span class="brand-accent">.</span></span>
       <div class="breadcrumb">Painel <span>/</span> Visão geral</div>
       <div class="top-actions">
+        <button class="notification-button" onclick="permitirNotificacoes()">
+            Ativar notificações
+        </button>
         <button id="demo-button" class="button secondary" type="button">Modo demonstração</button>
         <button id="refresh-button" class="button primary" type="button"><span aria-hidden="true">↻</span> Atualizar</button>
       </div>

@@ -805,3 +805,61 @@ document.querySelectorAll(".nav-link").forEach(link => {
 });
 
 loadInvoices();
+
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js")
+        .then(registration => {
+            console.log("Service Worker registrado!", registration);
+        })
+        .catch(error => {
+            console.log("Erro no registro:", error);
+        });
+}
+
+async function permitirNotificacoes() {
+
+    const permissao = await Notification.requestPermission();
+
+    if (permissao === "granted") {
+
+        const registro = await navigator.serviceWorker.ready;
+
+        registro.showNotification("Gestor de Faturas", {
+            body: "Minha primeira notificação!",
+            icon: "./icons/icon-192.png"
+        });
+
+    }
+
+}
+async function inscreverDispositivo() {
+
+    const registro = await navigator.serviceWorker.ready;
+
+    const inscricao = await registro.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: "BHs7eOdJ0bB7TL7qNVLppyEvpLMh-mYls0mkPDrzcZ4rbYg8hVQhIl4IGf-LOivmc69XRt00Vvm3aFDfWPuWjpQ"
+    });
+
+    console.log(inscricao.toJSON());
+    await api("/notificacoes/inscricao", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(inscricao.toJSON())
+    });
+
+}
+
+async function permitirNotificacoes() {
+
+    const permissao = await Notification.requestPermission();
+
+    if (permissao === "granted") {
+
+        await inscreverDispositivo();
+
+    }
+
+}

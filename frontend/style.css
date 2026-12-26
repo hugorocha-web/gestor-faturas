@@ -26,3 +26,35 @@ dialog{color:var(--text);background:var(--surface);border:1px solid var(--border
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 .dialog-feedback{margin-top:12px;color:var(--accent);font-size:12px;overflow-wrap:anywhere}
+.notification-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    border: 1px solid #66d6a7;
+    border-radius: 8px;
+    background-color: #263c38;
+    color: #66d6a7;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.notification-button:hover {
+    background-color: #66d6a7;
+    color: #10131b;
+}
+
+@media (max-width: 700px) {
+    .top-actions {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .topbar {
+        height: auto;
+        min-height: 64px;
+        padding-block: 10px;
+    }
+}
