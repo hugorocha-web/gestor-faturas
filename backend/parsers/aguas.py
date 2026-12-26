@@ -163,5 +163,3 @@ def extrair_dados_fatura_aguasdopiaui():
         "linha_pagamento":extrair_boleto(texto_completo)
     }
     return dados
-
-extrair_dados_fatura_aguasdopiaui()

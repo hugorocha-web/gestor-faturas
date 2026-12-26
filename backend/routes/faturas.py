@@ -17,10 +17,6 @@ def remover(id: str):
     elif result ==404:
         print('nao encontrado')
 
-@router.post("/faturas/importar")
-def importar():
-    importar_faturas()
-    return {"mensagem": "Importação concluída"}
 
 @router.post('/faturas/{id}/{valor}/pagamento')
 def atualizar(id: str, valor:bool):

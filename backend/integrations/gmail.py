@@ -51,4 +51,5 @@ def pegarfatura(service, id):
             bytes_arquivo = base64.urlsafe_b64decode(dados_base64["data"])
             with open("fatura.pdf", "wb") as arquivo:
                 arquivo.write(bytes_arquivo)
+            
     
