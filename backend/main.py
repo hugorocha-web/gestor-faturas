@@ -4,6 +4,7 @@ from backend.routes.notificacoes import router as r
 from contextlib import asynccontextmanager
 from backend.scheduler import scheduler
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -22,3 +23,4 @@ app.add_middleware(
 
 app.include_router(router)
 app.include_router(r)
+app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")
