@@ -18,7 +18,7 @@ def remover(id: str):
         print('nao encontrado')
 
 
-@router.post('/faturas/{id}/{valor}/pagamento')
+@router.patch('/faturas/{id}/{valor}/pagamento')
 def atualizar(id: str, valor:bool):
     result = atualizar_pago(id, valor)
 

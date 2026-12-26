@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Gestor de Faturas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#inicio" aria-label="Gestor de Faturas">
+      <span class="brand-icon" aria-hidden="true">▤</span>
+      <span>Gestor<span class="brand-accent">.</span><small>DE FATURAS</small></span>
+    </a>
+    <nav aria-label="Menu principal">
+      <a href="#inicio" class="nav-link active"><span aria-hidden="true">▦</span> Visão geral</a>
+      <a href="#faturas" class="nav-link"><span aria-hidden="true">▤</span> Faturas</a>
+    </nav>
+    <div class="side-bottom"><span id="connection-dot" class="connection-dot"></span><span id="connection-status">Conectando à API…</span></div>
+  </aside>
+
+  <main id="inicio">
+    <header class="topbar">
+      <span class="mobile-brand">Gestor<span class="brand-accent">.</span></span>
+      <div class="breadcrumb">Painel <span>/</span> Visão geral</div>
+      <div class="top-actions">
+        <button id="demo-button" class="button secondary" type="button">Modo demonstração</button>
+        <button id="refresh-button" class="button primary" type="button"><span aria-hidden="true">↻</span> Atualizar</button>
+      </div>
+    </header>
+    <div class="content">
+      <section class="intro">
+        <div>
+          <h1>Visão geral</h1>
+          <p>Acompanhe suas contas de água e energia em um só lugar.</p>
+        </div>
+        <span class="today" id="today"></span>
+      </section>
+      <div class="notice" id="notice" role="status" hidden></div>
+      <section class="summary" aria-label="Resumo das faturas">
+        <article class="metric">
+          <div class="metric-top"><span>Total em aberto</span><span class="metric-icon neutral" aria-hidden="true">▤</span></div>
+          <strong id="total-open">—</strong><small id="count-open">Faturas pendentes</small>
+        </article>
+        <article class="metric">
+          <div class="metric-top"><span>Vencem em breve</span><span class="metric-icon amber" aria-hidden="true">◷</span></div>
+          <strong id="total-soon">—</strong><small id="count-soon">Próximos 7 dias</small>
+        </article>
+        <article class="metric">
+          <div class="metric-top"><span>Em atraso</span><span class="metric-icon red" aria-hidden="true">!</span></div>
+          <strong id="total-late">—</strong><small id="count-late">Faturas vencidas</small>
+        </article>
+        <article class="metric">
+          <div class="metric-top"><span>Total pago</span><span class="metric-icon green" aria-hidden="true">✓</span></div>
+          <strong id="total-paid">—</strong><small id="count-paid">Faturas quitadas</small>
+        </article>
+      </section>
+      <section class="panel" id="faturas">
+        <div class="panel-heading"><div><h2>Minhas faturas</h2><p id="record-count">Carregando faturas…</p></div><span id="last-updated" class="muted"></span></div>
+        <div class="filters">
+          <label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Buscar empresa, matrícula ou referência" aria-label="Buscar faturas"></label>
+          <label class="select-label"><span>Empresa</span><select id="company-filter"><option value="">Todas as empresas</option></select></label>
+          <label class="select-label"><span>Situação</span><select id="status-filter"><option value="">Todas as situações</option><option value="pending">Em aberto</option><option value="soon">Vence em breve</option><option value="late">Atrasada</option><option value="paid">Paga</option></select></label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Concessionária</th><th>Referência</th><th>Vencimento <button id="sort-button" class="sort-button" aria-label="Inverter ordem de vencimento" title="Inverter ordem de vencimento">↑</button></th><th>Valor</th><th>Situação</th><th><span class="sr-only">Ações</span></th></tr></thead>
+            <tbody id="invoice-list"></tbody>
+          </table>
+          <div id="empty" class="empty"><span class="empty-icon" aria-hidden="true">▤</span><h3 id="empty-title">Carregando faturas</h3><p id="empty-message">Consultando seu servidor.</p></div>
+        </div>
+        <div class="panel-footer"><span id="result-count">—</span><button class="text-button" id="clear-filters">Limpar filtros</button></div>
+      </section>
+      <footer>Gestor de Faturas <span>•</span> Controle de contas pessoais</footer>
+    </div>
+  </main>
+
+  <dialog id="details-dialog" aria-labelledby="detail-title">
+    <div class="dialog-header"><div><p class="eyebrow">Detalhes da fatura</p><h2 id="detail-title"></h2></div><button class="close-button" id="close-dialog" type="button" aria-label="Fechar">×</button></div>
+    <div id="detail-content"></div>
+    <div class="dialog-actions"><button id="copy-button" class="button secondary" type="button">Copiar linha digitável</button><button id="pay-button" class="button primary" type="button"></button></div>
+    <p id="detail-feedback" class="dialog-feedback" role="status" hidden></p>
+    <p class="dialog-note">Marcar como paga é apenas um registro no sistema. Nenhum pagamento será realizado.</p>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
