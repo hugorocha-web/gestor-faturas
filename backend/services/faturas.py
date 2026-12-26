@@ -1,4 +1,4 @@
-from backend.repositories.faturas import verificar_existencia, inserir_fatura, remover_fatura, listar_fatura, atualizar_pagamento
+from backend.repositories.faturas import verificar_existencia, inserir_fatura, remover_fatura, listar_fatura, atualizar_pagamento, encontrar_fatura
 from pydantic import BaseModel
 
 def cadastrar_fatura(fatura):
@@ -19,4 +19,7 @@ def listar_faturas():
     return faturas
 
 def atualizar_pago(id, valor):
-    atualizar_pagamento(id, valor)
+    return atualizar_pagamento(id, valor)
+
+def encontrar_fatura_porid(id):
+    return encontrar_fatura(id)

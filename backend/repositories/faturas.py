@@ -42,3 +42,11 @@ def atualizar_pagamento(id, valor):
         return 200
     else:
         return 404
+
+def encontrar_fatura(id):
+    result = colecao.find_one({"_id": ObjectId(id)})
+    if result:
+        result["_id"]=str(result["_id"])
+        return result
+    else:
+        return 404
